@@ -64,10 +64,28 @@
     setTimeout(() => svg.remove(), 1000);
   };
 
+  // マウスでなでる。動かしているあいだ喜び、離れるとまた歩き出す。眠っていたら起こさない
+  let lastHeart = 0;
+  let stroked = 0;
+  cat.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const now = performance.now();
+    stroked += Math.abs(e.movementX) + Math.abs(e.movementY);
+    if (stroked > 40 && now - lastHeart > 700) {
+      heart();
+      lastHeart = now;
+      stroked = 0;
+    }
+    if (still.matches) return;
+    if (state === 'sleep') until = Math.max(until, now + 2000);
+    else rest('happy', now, 1200);
+  });
+  cat.addEventListener('pointerleave', () => { stroked = 0; });
+
+  // タップやキー操作。眠っていたら起きる
   cat.addEventListener('click', () => {
     heart();
     if (still.matches) return;
-    // 眠っていたら起きる
     if (state === 'sleep') rest('sit', performance.now(), 2500);
     else rest('happy', performance.now(), 1600);
   });

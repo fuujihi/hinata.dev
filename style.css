@@ -42,6 +42,14 @@ section + section { margin-top: 4rem; }
 section > p + p { margin-top: 1.25rem; }
 h2 { margin-bottom: 1.25rem; }
 
+/* 猫は 40x30 のコマを2倍で表示する。コマの並びは cat.js を参照 */
+.floor { position: relative; height: 58px; margin: 2rem 0 3rem; border-bottom: 1px solid var(--line); }
+.cat { position: absolute; left: 0; bottom: -4px; width: 80px; height: 60px; }
+.cat[hidden] { display: none; }
+.cat::before { content: ""; display: block; width: 80px; height: 60px; background: url("./image/cat.png") 0 0 / 720px 60px no-repeat; background-position-x: calc(var(--frame, 0) * -80px); image-rendering: pixelated; transform: scaleX(var(--face, 1)); }
+.heart { position: absolute; left: 34px; top: -6px; width: 14px; height: 12px; fill: #e2574c; pointer-events: none; animation: heart 1s steps(6) forwards; }
+@keyframes heart { to { transform: translateY(-18px); opacity: 0; } }
+
 .career li { display: grid; grid-template-columns: 7.5rem 1fr; }
 .career li + li { margin-top: 1.75rem; }
 .career h3 { font-weight: 500; }

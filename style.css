@@ -25,17 +25,11 @@ a { color: inherit; text-decoration-color: var(--line); text-decoration-thicknes
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.toy { text-decoration: underline dotted var(--sub); text-decoration-thickness: 1px; text-underline-offset: .3em; }
-.toy:hover { text-decoration-color: currentColor; }
 h1, h2, h3 { font-size: 1rem; font-weight: 600; }
 ol, ul { list-style: none; }
 
 header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; line-height: 1.6; }
-.photo { flex: none; width: 4.5rem; height: 4.5rem; perspective: 20rem; }
-.card { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
-.card > * { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: .75rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.card > .flower { transform: rotateY(180deg); }
-.is-flower .card { transform: rotateY(180deg); }
+header img { width: 4.5rem; height: 4.5rem; border-radius: .75rem; }
 header p { color: var(--sub); }
 
 section + section { margin-top: 4rem; }
@@ -60,7 +54,4 @@ h2 { margin-bottom: 1.25rem; }
 @media (max-width: 30rem) {
   .career li { grid-template-columns: 1fr; }
   .when { font-size: .875rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
 }

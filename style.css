@@ -17,7 +17,7 @@ body {
   padding: clamp(3.5rem, 14vh, 8rem) 1.5rem 6rem;
   background: var(--bg);
   color: var(--text);
-  font: 400 1rem/1.9 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  font: 400 1rem/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
   line-break: strict;
   overflow-wrap: anywhere;
 }
@@ -33,7 +33,7 @@ header img { width: 4.5rem; height: 4.5rem; border-radius: .75rem; }
 header p { color: var(--sub); }
 
 section + section { margin-top: 4rem; }
-section > p + p { margin-top: 1.25rem; }
+section > p + p { margin-top: 1rem; }
 h2 { margin-bottom: 1.25rem; }
 
 /* 猫は 40x30 のコマを2倍で表示する。コマの並びは cat.js を参照 */

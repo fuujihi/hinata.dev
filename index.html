@@ -24,7 +24,74 @@
   <meta name="twitter:site" content="@fuujihi">
   <link rel="icon" href="./image/favicon.ico">
   <link rel="apple-touch-icon" href="./image/apple-icon.png">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff;
+      --sky: #c9d5fb 0, #e4e3fb 22rem, #fdf3ee 40rem, #fff 62rem;
+      --text: #1c1c1e;
+      --sub: #5b5c68;
+      --line: #bcc3dd;
+    }
+    /* 夜は夜空の色 */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --sky: #27336b 0, #231f45 22rem, #1b181f 42rem, #141416 60rem;
+        --text: #ededf0;
+        --sub: #a9abba;
+        --line: #4b5276;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      max-width: 39rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vh, 3.5rem) 1.5rem 4rem;
+      background: linear-gradient(var(--sky)) no-repeat var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+      line-break: strict;
+      overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    h1, h2, h3 { font-size: 1rem; font-weight: 600; }
+    ol, ul { list-style: none; }
+
+    header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; line-height: 1.6; }
+    header img { width: 4.5rem; height: 4.5rem; border-radius: .75rem; }
+    header p { color: var(--sub); }
+
+    section + section { margin-top: 4rem; }
+    section > p + p { margin-top: 1rem; }
+    h2 { margin-bottom: 1.25rem; }
+
+    /* 猫は 40x30 のコマを2倍で表示する。コマの並びは cat.js を参照 */
+    .floor { position: relative; height: 58px; margin: 2rem 0 3rem; border-bottom: 1px solid var(--line); }
+    .cat { position: absolute; left: 0; bottom: -4px; width: 80px; height: 60px; cursor: grab; }
+    .cat[hidden] { display: none; }
+    .cat::before { content: ""; display: block; width: 80px; height: 60px; background: url("./image/cat.png") 0 0 / 720px 60px no-repeat; background-position-x: calc(var(--frame, 0) * -80px); image-rendering: pixelated; transform: scaleX(var(--face, 1)); }
+    .heart { position: absolute; left: 34px; top: -6px; width: 14px; height: 12px; fill: #e2574c; pointer-events: none; animation: heart 1s steps(6) forwards; }
+    @keyframes heart { to { transform: translateY(-18px); opacity: 0; } }
+
+    .career li { display: grid; grid-template-columns: 7.5rem 1fr; }
+    .career li + li { margin-top: 1.75rem; }
+    .career h3 { font-weight: 500; }
+    .career p, .when { color: var(--sub); }
+    .when { font-variant-numeric: tabular-nums; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+    @media (max-width: 30rem) {
+      .career li { grid-template-columns: 1fr; }
+      .when { font-size: .875rem; }
+    }
+  </style>
+  <script src="./cat.js" defer></script>
 </head>
 <body>
   <header>
@@ -93,6 +160,5 @@
       </ul>
     </section>
   </main>
-  <script src="./cat.js"></script>
 </body>
 </html>

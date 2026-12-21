@@ -1,360 +1,87 @@
 <!DOCTYPE html>
-<html lang="ja" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <link rel="apple-touch-icon" href="./image/apple-icon.png">
-    <link rel="stylesheet" href="./style/bootstrap.min.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="./style/pc.css">
-    <link rel="stylesheet" href="./style/sp.css">
-    <link rel="stylesheet" href="./style/all.min.css">
-    <link rel="icon" href="./image/favicon.ico">
-    <script async src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW" crossorigin="anonymous"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-172318672-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-172318672-1');
-    </script>
-    <script>
-      (function(d) {
-        var config = {
-          kitId: 'lcn7rzb',
-          scriptTimeout: 3000,
-          async: true
-        },
-        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-      })(document);
-    </script>
-    <title>HINATA FUJIHARA’s portfolio</title>
-
-    <html lang="ja" prefix="og: http://ogp.me/ns#">
-    <meta property="og:title" content="HINATA FUJIHARA / 藤原 日向葵">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://hinata.dev/">
-    <meta property="og:image" content="https://hinata.dev/image/ogp.jpg">
-    <meta property="og:site_name" content="hinata.dev">
-    <meta property="og:description" content="藤原日向葵のポートフォリオサイトです">
-
-    <meta name="description" content="藤原日向葵のポートフォリオサイトです">
-    <meta name="format-detection" content="telephone=no">
-
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#707070">
-
-    <meta name="twitter:site" content="@fuujihi" />
-  </head>
-  <body>
-    <div id="wrapper" v-cloak>
-      <!-- トップ画像  -->
-      <div class="top">
-        <picture>
-          <source srcset="./image/top.webp" type='image/webp'>
-          <img src="./image/top.jpg" alt="top" width="auto" height="auto">
-        </picture>
-        <div class="rectangle">
-          <span>HINATA FUJIHARA</span>
-          <span>’s portfolio</span>
-        </div>
-      </div>
-
-      <!-- ヘッダー  -->
-      <!-- <nav>
-        <ul id="nav" ref="header">
-          <li>
-            <span @click="scroll('about')">
-              <span><i class="fas fa-kiwi-bird"></i></span>
-              <span>about</span>
-            </span>
-          </li>
-          <li>
-            <span @click="scroll('works')">
-              <span><i class="fas fa-crow"></i></span>
-              <span>works</span>
-          </span>
-          </li>
-          <li>
-            <span @click="scroll('contact')">
-              <span><i class="fas fa-dove"></i></span>
-              <span>contact</span>
-          </span>
-          </li>
-        </ul>
-      </nav> -->
-
-      <div id="about" ref="about" class="mb-4 mt-5">
-        <h1>about...</h1>
-        <div class="row mt-3">
-          <div class="item col-lg profile-image-wap">
-            <picture>
-              <source srcset="./image/profile.webp" type='image/webp'>
-              <img src="./image/plofile.JPG" alt="profile" class="profile-img" width="auto" height="100%">
-            </picture>
-          </div>
-          <div class="profile col-lg">
-              <div class="profile-wrap row">
-                  <span class="name">Hinata Fujihara</span>
-                  <span class="name-jp mt-2 ml-2">- 藤原 日向葵</span>
-                  <div class="mt-1">
-                    2003年生まれの{{ age }}歳。<br>
-                    N高等学校卒業、DeNAへ就職。<br>
-                    趣味・特技はルービックキューブ、手品。<br>
-                    Apple製品が好き<i class="fab fa-apple"></i>
-                  </div>
-                  <span class="sns mt-2">
-                    <a target="_blank" rel="noopener" href="https://github.com/fuujihi" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a target="_blank" rel="noopener" href="https://www.facebook.com/fuujihi" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a target="_blank" rel="noopener" href="https://www.messenger.com/t/fuujihi" aria-label="Messenger"><i class="fab fa-facebook-messenger"></i></a>
-                    <a target="_blank" rel="noopener" href="https://twitter.com/fuujihi" aria-label="twitter"><i class="fab fa-twitter"></i></a>
-                    <a target="_blank" rel="noopener" href="https://qiita.com/fuujihi" aria-label="Qiita"><img class="qiita-logo" src="./image/qiita.png" alt="qiita" width="100" height="312"></a>
-                  </span>
-              </div>
-          </div>
-        </div>
-        <!-- <h2>skill</h2>
-        <div class="align-center">
-          <div class="row items">
-              <div class="item skills mb-3" v-for="skill in skills">
-                <div class="lang"><i :class="[skill.class_prefix, skill.class]"></i></div>
-                <span class="star">
-                    <span v-for="n of 5">
-                        <i v-if="n<=Math.floor(skill.star)" class="fa-fw fas fa-star"></i>
-                        <i v-if="n>Math.ceil(skill.star)" class="fa-fw far fa-star"></i>
-                        <i v-if="n==Math.ceil(skill.star) && String(skill.star).split('.')[1]" class="fa-fw fas fa-star-half-alt"></i>
-                    </span>
-                </span>
-                <span class="summary">{{ skill.detail }}</span>
-              </div>
-          </div>
-        </div>
-
-        <h2>career</h2>
-          <div class="align-center">
-            <div class="career row items">
-              <div class="mb-3" v-for="career in careers">
-                <div class="lang">
-                  <i v-if="career.type=='school'" class="fas fa-graduation-cap"></i>
-                  <i v-if="career.type=='employment'" class="fas fa-briefcase"></i>
-                </div>
-                <span class="period">{{ career.start + (career.end ? " - "+career.end : "") }} </span>
-                <span class="summary">
-                  <a v-if="career.url" target="_blank" rel="noopener" :href="career.url">{{ career.name }} </a>
-                  <span v-else>{{ career.name }}</span>
-                  <span v-if="career.employment_status">{{ career.employment_status }} </span>
-                </span>
-                <span class="tooltip" v-if="career.tooltip">
-                  <i class="fas fa-info-circle"></i>
-                  <span v-html="career.tooltip"></span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-        <h2>qualification</h2>
-        <div class="align-center">
-          <div class="row items">
-            <div class="item skills mb-3" v-for="qualification in qualifications">
-              <div class="lang"><i :class="[qualification.class_prefix, qualification.class]"></i></div>
-              <span>{{ qualification.year_month }} {{ qualification.year_month ? "取得" : "取得に向け勉強中" }}</span>
-              <span class="summary">{{ qualification.name }}</span>
-            </div>
-          </div>
-        </div> -->
-      </div>
-
-      <!-- <div id="works" class="mb-4" ref="works">
-        <h1>works</h1>
-        <div class="row">
-          <div class="col-md-6 col-sm-12" v-for="(work, index) in works">
-            <span data-bs-toggle="modal" :data-bs-target="'#work-'+index">
-              <div class="card">
-                <picture>
-                  <source class="card-img-top" :srcset="'./image/works/'+work.thumbnail+'.webp'" type='image/webp'>
-                  <img class="card-img-top" :src="'./image/works/'+work.thumbnail+'.jpg'" :alt="work.title" intrinsicsize="1000x617">
-                </picture>
-                <div class="card-body">
-                  <div class="card-title">{{ work.title }}</div>
-                </div>
-                <div class="card-body tags">
-                  <span v-for="tag in work.tags" class="tag"><i class="fas fa-tag"></i> {{ tag }}</span>
-                </div>
-              </div>
-            </span>
-            <div class="modal fade" :id="'work-'+index" tabindex="-1" role="dialog" aria-hidden="true">
-              <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <div class="modal-title">{{ work.title }}</div>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                    </button>
-                  </div>
-                  <div class="modal-body">
-                    <picture v-if="typeof(work.modal_image) == 'undefined'">
-                      <source class="card-img-top" :srcset="'./image/works/'+work.thumbnail+'.webp'" type='image/webp'>
-                      <img class="card-img-top" :src="'./image/works/'+work.thumbnail+'.jpg'" :alt="work.title" intrinsicsize="1000x617">
-                    </picture>
-                    <video v-else :src="'./image/works/'+work.modal_image" loop autoplay muted style="display: block;margin:auto;"></video>
-                    <span class="mt-5" v-html="work.detail"></span>
-                    <table class="mt-5">
-                      <tr>
-                        <th>使用言語</th>
-                        <td v-if="work.languages.length==1" colspan="3">{{ work.languages[0] }}</td>
-                        <td v-for="lang in work.languages" v-if="work.languages.length>1">{{ lang }}</td>
-                      </tr>
-                      <tr v-if="work.skills.length">
-                        <th>その他</th>
-                        <td v-if="work.skills.length==1" colspan="3">{{ work.skills[0] }}</td>
-                        <td v-for="skill in work.skills" v-if="work.skills.length>1">{{ skill }}</td>
-                      </tr>
-                      <tr>
-                        <th>開発期間</th>
-                        <td colspan="3">{{ work.period }}</td>
-                      </tr>
-                      <tr>
-                        <th>リンク</th>
-                        <td colspan="3">
-                            <a v-if="work.url_href" target="_blank" rel="noopener" :href="work.url_href">{{ work.url_text }}</a>
-                            <a v-if="!work.url_href && work.github" class="github-link" target="_blank" rel="noopener" :href="work.github">GitHub <i class="fab fa-github"></i></a>
-                        </td>
-                      </tr>
-                      <tr v-if="work.url_href && work.github">
-                          <th></th>
-                          <td colspan="3"><a class="github-link" target="_blank" rel="noopener" :href="work.github">GitHub <i class="fab fa-github"></i></a></td>
-                      </tr>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-      <div id="contact" ref="contact">
-        <h1>contact</h1>
-        <div class="align-center">
-          <div>
-            <a class="mail" href="mailto:fjhr0906&#64;gmail.com">
-              <div class="lang"><i class="fa-fw far fa-paper-plane"></i></div>
-              <span class="ml-3 mail-pc">fjhr0906@gmail.com</span>
-              <span class="ml-2 mail-sp">Gmail</span>
-            </a>
-          </div>
-          <div>
-            <a class="facebook" target="_blank" rel="noopener" href="https://www.facebook.com/fuujihi">
-              <div class="lang"><i class="fa-fw fab fa-facebook-f"></i></div>
-              <span class="ml-3 facebook-pc">https://www.facebook.com/fuujihi</span>
-              <span class="ml-2 facebook-sp">Facebook</span>
-            </a>
-          </div>
-          <div>
-            <a class="messenger" target="_blank" rel="noopener" href="https://www.messenger.com/t/fuujihi">
-              <div class="lang"><i class="fa-fw fab fa-facebook-messenger"></i></div>
-              <span class="ml-3 messenger-pc">https://www.messenger.com/t/fuujihi</span>
-              <span class="ml-2 messenger-sp">Messenger</span>
-            </a>
-          </div>
-          <div>
-            <a class="twitter" target="_blank" rel="noopener" href="https://twitter.com/messages/compose?recipient_id=1284489306724130818">
-              <div class="lang"><i class="fa-fw fab fa-twitter"></i></div>
-              <span class="ml-3 twitter-pc">https://twitter.com/fuujihi</span>
-              <span class="ml-2 twitter-sp">Twitter</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <transition name="slide-fade">
-        <div class="footer" v-show="show">
-          <div class="share">
-            <span><i class="fa-fw fas fa-share-alt"></i></span>
-            <a class="facebook" target="_blank" rel="noopener" aria-label="share Facebook" href="https://www.facebook.com/sharer/sharer.php?u=http://hinata.dev"><i class="fab fa-facebook-f"></i></a>
-            <a class="twitter" target="_blank" rel="noopener" aria-label="share Twitter" href="https://twitter.com/share?url=http://hinata.dev"><i class="fab fa-twitter"></i></a>
-            <a class="line" target="_blank" rel="noopener" aria-label="share Line" href="https://line.me/R/msg/text/?http://hinata.dev"><i class="fab fa-line"></i></a>
-          </div>
-          <div id="thema" @click="clickThemaIcon(isDark)"><i class="far fa-moon"></i></div>
-        </div>
-      </transition>
+<html lang="ja" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>藤原 日向葵 / Hinata Fujihara</title>
+  <meta name="description" content="バックエンドエンジニア 藤原日向葵のサイト。経歴と、お仕事の相談窓口。">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hinata.dev/">
+  <meta property="og:title" content="藤原 日向葵 / Hinata Fujihara">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hinata.dev/">
+  <meta property="og:image" content="https://hinata.dev/image/ogp.jpg">
+  <meta property="og:site_name" content="hinata.dev">
+  <meta property="og:description" content="バックエンドエンジニア 藤原日向葵のサイト。経歴と、お仕事の相談窓口。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fuujihi">
+  <link rel="icon" href="./image/favicon.ico">
+  <link rel="apple-touch-icon" href="./image/apple-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <img src="./image/profile.webp" alt="鏡に向かってカメラを構える藤原日向葵" width="64" height="64">
+    <div>
+      <h1>藤原 日向葵</h1>
+      <p lang="en">Hinata Fujihara</p>
     </div>
-  </body>
-  <script src="./script/vue.min.js"></script>
-  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-  <script>
-    var app = new Vue({
-      el: '#wrapper',
-      data: {
-        skills: [],
-        careers: [],
-        qualifications: [],
-        works: [],
-        age: null,
-        show: false,
-        isDark: null
-      },
-      created: function () {
-        console.log('%c👋\nご覧いただきありがとうございます!','padding:3px;font-size:20px;');
-        this.age = this.getAge();
-        // axios.get('./data/skills.json').then(function(response) { app.$data.skills = response.data.skills; });
-        // axios.get('./data/careers.json').then(function(response) { app.$data.careers = response.data.careers; });
-        // axios.get('./data/qualifications.json').then(function(response) { app.$data.qualifications = response.data.qualifications; });
-        // axios.get('./data/works.json').then(function(response) { app.$data.works = response.data.works; });
-      },
-      mounted: function () {
-        this.$nextTick(function () {
-          document.getElementById('wrapper').animate([{opacity: 0}, {opacity: 1}], 1000);
-          window.addEventListener('scroll', () => {
-            this.show = (window.scrollY > 150);
-          });
+  </header>
 
-          this.isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          let isDarkOS = window.matchMedia('(prefers-color-scheme: dark)');
+  <main>
+    <section class="about" aria-label="自己紹介">
+      <p>DeNAで働くバックエンドエンジニアです。副業で、企業の業務システムやAIエージェントも作っています。</p>
+      <p>高校に通いながらインターンとして開発を始め、卒業してすぐDeNAに入りました。Go、Python、PHP、TypeScriptを書きます。クラウドはGoogle Cloudが中心です。</p>
+      <p>2003年生まれ。趣味はルービックキューブと手品。Apple製品が好きです。</p>
+    </section>
 
-          const changeThema = function(isDarkOS) {
-            if (isDarkOS.matches) document.documentElement.setAttribute('theme', 'dark');
-            else document.documentElement.setAttribute('theme', 'light');
-            this.isDark = isDarkOS.matches;
-            this.changeThemaIcon(this.isDark);
-          }
-          isDarkOS.addListener(changeThema);
+    <section aria-labelledby="career">
+      <h2 id="career">経歴</h2>
+      <ol class="career">
+        <li>
+          <span class="when">2022 – 現在</span>
+          <div>
+            <h3>ディー・エヌ・エー</h3>
+            <p>バックエンドエンジニア。並行して、個人事業主としても開発を請け負っています。</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2021 – 2022</span>
+          <div>
+            <h3>東京都 デジタルサービス局</h3>
+            <p>会計年度任用職員。新型コロナウイルス感染症対策サイトの開発に参加しました。</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2019 – 2022</span>
+          <div>
+            <h3>エン・ジャパン（現 エン）</h3>
+            <p>インターン。求人サイトのバックエンド開発と、RPAによる業務の自動化を担当しました。</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2019 – 2022</span>
+          <div><h3>N高等学校</h3></div>
+        </li>
+      </ol>
+    </section>
 
-          if (localStorage.theme) {
-            document.documentElement.setAttribute('theme', localStorage.theme);
-            this.isDark = localStorage.theme == 'dark' ? true : false;
-            this.changeThemaIcon(this.isDark, false);
-          } else {
-            this.changeThemaIcon(this.isDark);
-          }
-        })
-      },
-      methods: {
-        getAge() {
-          const birthday = '20030906';
-          let today = new Date();
-          let tdate = (today.getFullYear() * 10000) + ((today.getMonth() + 1) * 100) + today.getDate();
-          return Math.floor((tdate - birthday) / 10000);
-        },
-        scroll(key) {
-          const header = this.$refs.header.getBoundingClientRect();
-          window.scrollTo({
-            top: this.$refs[key].offsetTop-header.height-10,
-            behavior: "smooth"
-          });
-        },
-        clickThemaIcon(isDark) {
-          if (isDark) document.documentElement.setAttribute('theme', 'light');
-          else document.documentElement.setAttribute('theme', 'dark');
-          this.isDark = !isDark;
-          this.changeThemaIcon(this.isDark);
-        },
-        changeThemaIcon(isDark, saveLocalStFlg=true) {
-          if (isDark) document.getElementById('thema').innerHTML = '<i class="fas fa-moon"></i>';
-          else document.getElementById('thema').innerHTML = '<i class="far fa-moon"></i>';
-          if (saveLocalStFlg) localStorage.theme = isDark ? 'dark' : 'light';
-          return true;
-        }
-      }
-    })
-  </script>
+    <section aria-labelledby="work">
+      <h2 id="work">仕事の相談</h2>
+      <p>業務システムの設計と開発、Google Cloudでのバックエンド構築、AIエージェントや生成AIの業務への組み込みを、副業として受けています。</p>
+      <p>困っていることと希望の時期を、<a href="mailto:fjhr0906@gmail.com">fjhr0906@gmail.com</a> に送ってください。</p>
+    </section>
+
+    <section aria-labelledby="links">
+      <h2 id="links">リンク</h2>
+      <ul class="links">
+        <li><a href="https://github.com/fuujihi" rel="me noopener">GitHub</a></li>
+        <li><a href="https://x.com/fuujihi" rel="me noopener">X</a></li>
+        <li><a href="https://www.facebook.com/fuujihi" rel="me noopener">Facebook</a></li>
+        <li><a href="https://www.messenger.com/t/fuujihi" rel="noopener">Messenger</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
 </html>

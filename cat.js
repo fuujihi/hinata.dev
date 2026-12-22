@@ -11,8 +11,9 @@
   const SIT = [11, 12, 13, 12];
   const BLINK = 14;
   const GROOM = [15, 16, 15, 17];
-  const STRETCH = [18, 19, 20];
-  const SLEEP = [21, 22];
+  const STRETCH = [18, 19];
+  const WIGGLE = [20, 21];
+  const SLEEP = [22, 23];
   const WIDTH = 80;
   const SPEED = 30; // px/秒
 
@@ -60,10 +61,10 @@
       case 'look': return t % 1500 > 1340 ? LOOK_BLINK : loop(LOOK, 500);
       case 'sit': return t % 2800 > 2640 ? BLINK : loop(SIT, 350);
       case 'groom': return loop(GROOM, 220);
-      // ぐーっと伸びて、おしりをふって、戻る
+      // 目を閉じてぐーっと伸びて、目を開けておしりをふる
       case 'stretch':
-        if (t < 250 || t > 2150) return STRETCH[0];
-        return t < 1200 ? STRETCH[1] : loop([STRETCH[1], STRETCH[2]], 140);
+        if (t < 250) return STRETCH[0];
+        return t < 1400 ? STRETCH[1] : loop(WIGGLE, 140);
       case 'sleep': return loop(SLEEP, 900);
       default: return BLINK; // happy
     }

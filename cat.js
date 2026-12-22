@@ -1,16 +1,23 @@
-// 床の上を歩くネヴァマスカレード。歩く、座る、眠るを気まぐれに繰り返す。なでると喜ぶ
+// 床の上を歩くネヴァマスカレード。歩く、こちらを見る、座る、毛づくろい、眠る、伸びをするを
+// 気まぐれに繰り返す。なでると喜ぶ
 (() => {
   const cat = document.querySelector('.cat');
   const floor = cat.parentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const WALK = [0, 1, 2, 3];
-  const SIT = [4, 5];
-  const BLINK = 6;
-  const SLEEP = [7, 8];
+  // cat.png のコマ番号
+  const WALK = [0, 1, 2, 3, 4, 5, 6, 7];
+  const LOOK = [8, 9];
+  const LOOK_BLINK = 10;
+  const SIT = [11, 12, 13, 12];
+  const BLINK = 14;
+  const GROOM = [15, 16, 15, 17];
+  const STRETCH = [18, 19];
+  const SLEEP = [20, 21];
   const WIDTH = 80;
   const SPEED = 30; // px/秒
 
   let state = 'walk';
+  let since = 0;
   let until = 0;
   let x = 0;
   let target = 0;
@@ -28,29 +35,57 @@
     do { target = rand(0, room()); } while (room() > 120 && Math.abs(target - x) < 60);
     cat.style.setProperty('--face', target < x ? -1 : 1);
   };
-  const rest = (name, now, ms) => { state = name; until = now + ms; };
+  const rest = (name, now, ms) => { state = name; since = now; until = now + ms; };
+
+  // 立ち止まったときに何をするか
+  const pause = (now) => {
+    const dice = Math.random();
+    if (dice < 0.35) rest('look', now, rand(1400, 2600));
+    else if (dice < 0.7) rest('sit', now, rand(2500, 6000));
+    else if (dice < 0.85) rest('groom', now, rand(3000, 5000));
+    else rest('sleep', now, rand(7000, 12000));
+  };
+
+  // いまの動きが終わったら次へ
+  const next = (now) => {
+    if (state === 'sleep') rest('stretch', now, 2000);
+    else if (state === 'sit' && Math.random() < 0.4) rest('groom', now, rand(3000, 5000));
+    else walk();
+  };
+
+  const pose = (now) => {
+    const t = now - since;
+    const loop = (frames, ms) => frames[Math.floor(t / ms) % frames.length];
+    switch (state) {
+      case 'look': return t % 1500 > 1340 ? LOOK_BLINK : loop(LOOK, 500);
+      case 'sit': return t % 2800 > 2640 ? BLINK : loop(SIT, 350);
+      case 'groom': return loop(GROOM, 190);
+      case 'stretch': return t < 300 || t > 1750 ? STRETCH[0] : STRETCH[1];
+      case 'sleep': return loop(SLEEP, 900);
+      default: return BLINK; // happy
+    }
+  };
 
   const tick = (now) => {
     const dt = Math.min(now - last, 100) / 1000;
     last = now;
+    x = Math.min(x, room());
     if (state === 'walk') {
       const step = SPEED * dt;
       target = Math.min(target, room());
       if (Math.abs(target - x) <= step) {
         x = target;
-        if (Math.random() < 0.25) rest('sleep', now, rand(7000, 12000));
-        else rest('sit', now, rand(2500, 6000));
+        pause(now);
       } else {
         x += Math.sign(target - x) * step;
-        show(WALK[Math.floor(now / 150) % 4]);
+        // 足が滑って見えないよう、進む速さに合わせた間隔
+        show(WALK[Math.floor(now / 100) % WALK.length]);
       }
-      place();
-    } else {
-      if (state === 'sit') show(now % 2800 < 160 ? BLINK : SIT[Math.floor(now / 600) % 2]);
-      if (state === 'sleep') show(SLEEP[Math.floor(now / 900) % 2]);
-      if (state === 'happy') show(BLINK);
-      if (now > until) walk();
+    } else if (now > until) {
+      next(now);
     }
+    if (state !== 'walk') show(pose(now));
+    place();
     raf = requestAnimationFrame(tick);
   };
 
@@ -78,6 +113,7 @@
     }
     if (still.matches) return;
     if (state === 'sleep') until = Math.max(until, now + 2000);
+    else if (state === 'happy') until = now + 1200;
     else rest('happy', now, 1200);
   });
   cat.addEventListener('pointerleave', () => { stroked = 0; });
@@ -86,16 +122,21 @@
   cat.addEventListener('click', () => {
     heart();
     if (still.matches) return;
-    if (state === 'sleep') rest('sit', performance.now(), 2500);
+    if (state === 'sleep') rest('stretch', performance.now(), 2000);
     else rest('happy', performance.now(), 1600);
   });
 
   cat.hidden = false;
+  // 始まる位置と動きは毎回変わる
+  x = rand(0, room());
+  place();
+  if (Math.random() < 0.5) cat.style.setProperty('--face', -1);
   if (still.matches) {
     show(SIT[0]);
     return;
   }
-  walk();
+  if (Math.random() < 0.6) walk();
+  else pause(performance.now());
   // 画面の外では止める
   new IntersectionObserver(([entry]) => {
     cancelAnimationFrame(raf);

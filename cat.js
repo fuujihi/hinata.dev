@@ -11,8 +11,8 @@
   const SIT = [11, 12, 13, 12];
   const BLINK = 14;
   const GROOM = [15, 16, 15, 17];
-  const STRETCH = [18, 19];
-  const SLEEP = [20, 21];
+  const STRETCH = [18, 19, 20];
+  const SLEEP = [21, 22];
   const WIDTH = 80;
   const SPEED = 30; // px/秒
 
@@ -48,7 +48,7 @@
 
   // いまの動きが終わったら次へ
   const next = (now) => {
-    if (state === 'sleep') rest('stretch', now, 2000);
+    if (state === 'sleep') rest('stretch', now, 2400);
     else if (state === 'sit' && Math.random() < 0.4) rest('groom', now, rand(3000, 5000));
     else walk();
   };
@@ -59,8 +59,11 @@
     switch (state) {
       case 'look': return t % 1500 > 1340 ? LOOK_BLINK : loop(LOOK, 500);
       case 'sit': return t % 2800 > 2640 ? BLINK : loop(SIT, 350);
-      case 'groom': return loop(GROOM, 190);
-      case 'stretch': return t < 300 || t > 1750 ? STRETCH[0] : STRETCH[1];
+      case 'groom': return loop(GROOM, 220);
+      // ぐーっと伸びて、おしりをふって、戻る
+      case 'stretch':
+        if (t < 250 || t > 2150) return STRETCH[0];
+        return t < 1200 ? STRETCH[1] : loop([STRETCH[1], STRETCH[2]], 140);
       case 'sleep': return loop(SLEEP, 900);
       default: return BLINK; // happy
     }
@@ -122,7 +125,7 @@
   cat.addEventListener('click', () => {
     heart();
     if (still.matches) return;
-    if (state === 'sleep') rest('stretch', performance.now(), 2000);
+    if (state === 'sleep') rest('stretch', performance.now(), 2400);
     else rest('happy', performance.now(), 1600);
   });
 

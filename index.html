@@ -54,6 +54,8 @@
       color: var(--text);
       font: 400 1rem/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
       line-break: strict;
+      word-break: auto-phrase;
+      text-wrap: pretty;
       overflow-wrap: anywhere;
     }
     a { color: inherit; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: .3em; }
@@ -65,6 +67,8 @@
 
     header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; line-height: 1.6; }
     header img { width: 4.5rem; height: 4.5rem; border-radius: .75rem; }
+    h1 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem; font-size: 1.375rem; line-height: 1.4; }
+    h1 span { font-size: .875rem; font-weight: 400; color: var(--sub); white-space: nowrap; }
     header p { color: var(--sub); }
 
     section + section { margin-top: 4rem; }
@@ -90,6 +94,29 @@
       .career li { grid-template-columns: 1fr; }
       .when { font-size: .875rem; }
     }
+
+    .nowrap { white-space: nowrap; }
+
+    /* 夜だけ出る星。猫と同じ2pxのドット */
+    @media (prefers-color-scheme: dark) {
+      html::before, html::after {
+        --s: linear-gradient(#dfe5ff, #dfe5ff);
+        content: ""; position: absolute; inset: 0 0 auto; height: 32rem; z-index: -1; pointer-events: none;
+        background: var(--s) 6% 22px, var(--s) 31% 14px, var(--s) 58% 30px, var(--s) 83% 18px, var(--s) 95% 74px, var(--s) 2% 148px, var(--s) 98% 212px, var(--s) 14% 262px, var(--s) 90% 338px, var(--s) 4% 402px;
+        background-size: 2px 2px; background-repeat: no-repeat; opacity: .65;
+      }
+      html::after {
+        background: var(--s) 19% 32px, var(--s) 70% 12px, var(--s) 91% 40px, var(--s) 78% 118px, var(--s) 9% 206px, var(--s) 96% 288px, var(--s) 22% 414px;
+        background-size: 4px 4px; background-repeat: no-repeat; opacity: .8;
+        animation: twinkle 5s steps(5) infinite alternate;
+      }
+    }
+    @media (prefers-color-scheme: dark) and (max-width: 48rem) {
+      html::before { background-position: 6% 22px, 31% 12px, 58% 24px, 83% 16px, 97% 74px, 2% 148px, 98% 212px, 3% 262px, 97% 338px, 2% 402px; }
+      html::after { background-position: 19% 26px, 70% 10px, 92% 30px, 98% 118px, 2% 206px, 98% 288px, 3% 340px; }
+    }
+    @keyframes twinkle { to { opacity: .2; } }
+    @media (prefers-reduced-motion: reduce) { html::after { animation: none; } }
   </style>
   <script src="./cat.js?v=2" defer></script>
 </head>
@@ -97,15 +124,15 @@
   <header>
     <img src="./image/profile.webp" alt="青い背景の前で笑う藤原日向葵" width="72" height="72">
     <div>
-      <h1>藤原 日向葵</h1>
-      <p lang="en">Hinata Fujihara</p>
+      <h1>藤原 日向葵 <span lang="en">Hinata Fujihara</span></h1>
+      <p>ソフトウェアエンジニア</p>
     </div>
   </header>
 
   <main>
     <section class="about" aria-label="自己紹介">
       <p>DeNAで働くソフトウェアエンジニアです。個人事業として、受託開発も請け負っています。</p>
-      <p>高校に通いながらインターンとして開発を始め、卒業してすぐDeNAに入りました。Go、Python、PHP、TypeScriptを書きます。クラウドはGoogle Cloudが中心です。</p>
+      <p>高校に通いながらインターンとして開発を始め、卒業してすぐDeNAに入りました。Go、Python、PHP、TypeScriptを書きます。クラウドは<span class="nowrap">Google Cloud</span>が中心です。</p>
       <p>2003年生まれ。趣味はバイク、音楽、映画。<br>猫を飼っています。</p>
     </section>
 
@@ -153,7 +180,7 @@
 
     <section aria-labelledby="work">
       <h2 id="work">お仕事のご相談</h2>
-      <p>業務システムの設計と開発、Google Cloudでのバックエンド構築、AIエージェントや生成AIの業務への組み込みを、副業でお受けしています。</p>
+      <p>業務システムの設計と開発、<span class="nowrap">Google Cloud</span>でのバックエンド構築、AIエージェントや生成AIの業務への組み込みを、副業でお受けしています。</p>
       <p>お困りのことと、ご希望の時期を、<a href="mailto:contact@hinata.dev">contact@hinata.dev</a> までお送りください。</p>
     </section>
 
@@ -163,7 +190,6 @@
         <li><a href="https://github.com/fuujihi" rel="me noopener">GitHub</a></li>
         <li><a href="https://x.com/fuujihi" rel="me noopener">X</a></li>
         <li><a href="https://www.facebook.com/fuujihi" rel="me noopener">Facebook</a></li>
-        <li><a href="https://www.messenger.com/t/fuujihi" rel="noopener">Messenger</a></li>
       </ul>
     </section>
   </main>
